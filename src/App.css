@@ -1,38 +1,211 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* -------------------------
+   General Page Styling
+-------------------------- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  color: #333;
 }
 
-.App-link {
-  color: #61dafb;
+/* -------------------------
+   Main App Container
+-------------------------- */
+.app {
+  background: #ffffff;
+  width: 480px;
+  max-width: 90%;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  transition: 0.3s;
+  animation: fadeIn 0.5s ease-in;
 }
 
-@keyframes App-logo-spin {
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(30px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+/* -------------------------
+   Top Section (Question No + Timer)
+-------------------------- */
+.top-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.question-count {
+  font-weight: 600;
+  font-size: 16px;
+  color: #444;
+}
+
+.timer {
+  background: #ffd166;
+  color: #000;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* -------------------------
+   Progress Bar
+-------------------------- */
+.progress-bar {
+  height: 10px;
+  background-color: #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.4s ease-in-out;
+}
+
+/* -------------------------
+   Question Text
+-------------------------- */
+.question-text {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 25px 0 20px;
+  color: #333;
+}
+
+/* -------------------------
+   Answer Buttons
+-------------------------- */
+.answer-section button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  background: linear-gradient(90deg, #764ba2, #667eea);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.answer-section button:hover {
+  transform: scale(1.03);
+  background: linear-gradient(90deg, #667eea, #6b5b95);
+}
+
+/* -------------------------
+   Score Section
+-------------------------- */
+.score-section {
+  text-align: left;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.score-section h2 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 25px;
+  color: #444;
+}
+
+/* -------------------------
+   Review Section (Results)
+-------------------------- */
+.review-section {
+  max-height: 350px;
+  overflow-y: auto;
+  margin-bottom: 25px;
+  padding-right: 10px;
+}
+
+.review-item {
+  background: #f4f6fc;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-left: 5px solid #667eea;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.review-item:hover {
+  transform: scale(1.02);
+}
+
+.review-item h3 {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.correct-answer {
+  color: #2ecc71;
+  font-weight: 600;
+}
+
+.wrong-answer {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.correct {
+  color: #764ba2;
+  font-weight: 600;
+}
+
+/* -------------------------
+   Restart Button
+-------------------------- */
+.score-section button {
+  display: block;
+  margin: 20px auto 0;
+  background: linear-gradient(90deg, #764ba2, #667eea);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.score-section button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(90deg, #667eea, #6b5b95);
+}
+
+/* -------------------------
+   Scrollbar Styling (for review)
+-------------------------- */
+.review-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.review-section::-webkit-scrollbar-thumb {
+  background: #a3a3a3;
+  border-radius: 6px;
 }
